@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio JA — Création web, logiciels, PC et serveurs GTA RP</title>
+<title>Studio JA — Sites web, applications, PC et serveurs GTA RP</title>
 <meta name="description" content="Jonathan crée vos sites web, applications, logiciels et serveurs GTA RP sur FiveM. Découvrez également son atelier de montage, réparation et maintenance PC.">
 <meta name="theme-color" content="#060a14">
 <link rel="canonical" href="https://jarbutina62.github.io/studio-ja/">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Studio JA">
-<meta property="og:title" content="Studio JA — Sites web, logiciels et PC sur mesure">
-<meta property="og:description" content="Découvrez mes projets interactifs, mon atelier PC et la création de serveurs GTA RP sur FiveM.">
+<meta property="og:title" content="Studio JA — Sites web, applications et PC sur mesure">
+<meta property="og:description" content="Essayez trois applications et découvrez mes projets web, mon atelier PC et la création de serveurs GTA RP sur FiveM.">
 
 <meta property="og:url" content="https://jarbutina62.github.io/studio-ja/">
 <meta property="og:image" content="https://jarbutina62.github.io/studio-ja/partage.jpg">
@@ -23,15 +23,25 @@
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="studio.css?v=3">
+<link rel="stylesheet" href="applications.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","name":"Studio JA","url":"https://jarbutina62.github.io/studio-ja/","inLanguage":"fr-FR","mainEntity":{"@type":"Person","name":"Jonathan","alternateName":"Studio JA","email":"jarbutina62@gmail.com","knowsAbout":["Développement web","Applications mobiles","Logiciels métier","Montage de PC","Dépannage et maintenance informatique","Création de serveurs GTA RP sur FiveM"]}}
 </script>
-<script src="studio.js" defer></script>
-<noscript><style>.burger,.btn[data-contact],.watch,.work-tabs,.demo .switch,.work-caption,.copy-email,.trio .plus,footer button{display:none}.showcase{display:block}.noscript-contact{display:inline-flex!important}.top nav{display:none}</style></noscript>
+<script src="studio.js?v=3" defer></script>
+<script src="applications.js?v=3" defer></script>
+<noscript><style>.apps,.next-demo,.scene-next,.steps,.burger,.btn[data-contact],.watch,.work-tabs,.demo .switch,.work-caption,.copy-email,.trio .plus,footer button{display:none}.showcase{display:block}.noscript-contact{display:inline-flex!important}.top nav{display:none}</style></noscript>
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3.1"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18m-13 5 2.5 2.5 5-5"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-3.3-4-3.6-4-8a7 7 0 1 1 14 0c0 4.4-4 4.7-4 8ZM9 20h6m-5 2h4M12 17v-6L9.5 9m2.5 2 2.5-2"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.2 6M4 4v6h6"/></symbol>
+<symbol id="fleche" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="maison" viewBox="0 0 28 28"><path d="m3 13 10-9 12 9M6 22V12l10 10M13 14l4-3 5 4v7H3"/></symbol>
+<symbol id="monts" viewBox="0 0 28 28"><path d="M1 22 12 5l11 17H1zm15-11 3-4 8 13M7 14l4-2 4 2 2-1"/></symbol>
+<symbol id="temps" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11"/><path d="M14 6v8l5 3M5 10 1 14l-1-4"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.3 6.3 7 5.6a2.8 2.8 0 0 0 3.4 0l7-5.6"/></symbol>
 <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5" width="13.5" height="14" rx="3"/><path d="M15.5 10 22 6v12l-6.5-4Z"/></symbol>
 <symbol id="bubble" viewBox="0 0 24 24"><path d="M21.5 11.6a9.3 9.3 0 0 1-9.6 9.1 10.1 10.1 0 0 1-4.1-.9l-5.2 1.5 1.5-5a8.6 8.6 0 0 1-1.6-4.8 9.5 9.5 0 0 1 19 0Z"/><path d="M8 11.8h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></symbol>
@@ -51,7 +61,7 @@
 <header class="wrap top">
 <a class="logo" href="#accueil" aria-label="Studio JA, accueil"><img src="ja.svg" width="48" height="36" alt="">Studio JA</a>
 <nav id="menu" aria-label="Navigation principale">
-<a href="#expertises">Services</a><a href="#projets">Projets</a><a href="#atelier">Atelier PC</a><a href="#serveurs-gta">Serveurs GTA</a><a href="#studio">Le studio</a><a href="#faq">FAQ</a>
+<a href="#expertises">Services</a><a href="#projets">Projets</a><a href="#applications">Applications</a><a href="#atelier">Atelier PC</a><a href="#serveurs-gta">Serveurs GTA</a><a href="#studio">Le studio</a><a href="#faq">FAQ</a>
 </nav>
 <div class="top-actions">
 <button class="btn dark" data-contact><svg><use href="#mail"/></svg> Me contacter</button>
@@ -62,11 +72,11 @@
 <div class="copy">
 <p class="status"><span></span>Disponible pour vos projets</p>
 <h1>Sites web, applis<br>&amp; logiciels.<br><em>PC sur mesure.</em></h1>
-<p class="lead">Je suis Jonathan. Je crée vos sites, vos logiciels et vos serveurs GTA RP. À l’atelier, j’assemble, répare et entretiens vos PC.</p>
+<p class="lead">Je suis Jonathan. Je crée vos sites, vos applications et vos serveurs GTA RP. À l’atelier, j’assemble, répare et entretiens vos PC.</p>
 <div class="actions">
 <button class="btn primary" data-contact><svg><use href="#bubble"/></svg>Parler de mon projet</button>
 <noscript><a class="btn primary noscript-contact" href="mailto:jarbutina62@gmail.com">Parler de mon projet</a></noscript>
-<button class="watch" data-film="studio-ja" aria-label="Voir le film de Studio JA, 43 secondes"><span class="play"><svg><use href="#play"/></svg></span>Voir le film <span class="time">0:43</span></button>
+<button class="watch" data-film="studio-ja" aria-label="Voir le film de Studio JA, 59 secondes"><span class="play"><svg><use href="#play"/></svg></span>Voir le film <span class="time">0:59</span></button>
 </div>
 </div>
 </div>
@@ -76,7 +86,7 @@
 <section class="wrap expertises" id="expertises" aria-label="Mes expertises">
 <div class="trio">
 <button aria-expanded="false" aria-controls="expertise" data-service="web"><span class="tile"><svg><use href="#web"/></svg></span><span><b>Sites internet</b><small>Vitrines et boutiques</small></span><span class="plus" aria-hidden="true"></span></button>
-<button aria-expanded="false" aria-controls="expertise" data-service="app"><span class="tile"><svg><use href="#app"/></svg></span><span><b>Applications</b><small>Web et mobile</small></span><span class="plus" aria-hidden="true"></span></button>
+<button aria-expanded="false" aria-controls="expertise" data-service="app"><span class="tile"><svg><use href="#app"/></svg></span><span><b>Applications</b><small>3 démos à tester</small></span><span class="plus" aria-hidden="true"></span></button>
 <button aria-expanded="false" aria-controls="expertise" data-service="soft"><span class="tile"><svg><use href="#soft"/></svg></span><span><b>Logiciels métier</b><small>Outils de gestion</small></span><span class="plus" aria-hidden="true"></span></button>
 <button aria-expanded="false" aria-controls="expertise" data-service="pc"><span class="tile"><svg><use href="#pc"/></svg></span><span><b>Atelier PC</b><small>Montage, réparation</small></span><span class="plus" aria-hidden="true"></span></button>
 <button aria-expanded="false" aria-controls="expertise" data-service="jeu"><span class="tile"><svg><use href="#pad"/></svg></span><span><b>Serveurs GTA</b><small>RP et jeu libre</small></span><span class="plus" aria-hidden="true"></span></button>
@@ -85,17 +95,17 @@
 </section>
 <section class="wrap work block" id="projets">
 <div class="section-top">
-<div><p class="label">Projets interactifs</p><h2>De l’idée <em>au premier joueur.</em></h2></div>
-<p>Une équipe se prépare à ouvrir sa ville virtuelle. Suivez Noa à Quai Minuit, un projet fictif en quatre scènes, ou testez mes autres démonstrations.</p>
+<div><p class="label">Projets interactifs</p><h2>Une ville, <em>quatre projets.</em></h2></div>
+<p>À minuit, Noa ouvre son garage. Au-dessus du port, une villa surplombe la baie et un sentier longe la crête. Explorez cette ville fictive à travers ses sites et ses applications.</p>
 </div>
 <div class="showcase">
 <div class="work-tabs" role="group" aria-label="Choisir une démonstration">
-<button aria-pressed="true" aria-controls="quai" data-d="quai"><span>Quai Minuit</span><small>Une histoire en quatre scènes</small></button>
-<button aria-pressed="false" aria-controls="epure" data-d="epure"><span>Épure</span><small>Site d’architecture</small></button>
-<button aria-pressed="false" aria-controls="altitude" data-d="altitude"><span>Altitude</span><small>Application de randonnée</small></button>
-<button aria-pressed="false" aria-controls="tempo" data-d="tempo"><span>Tempo</span><small>Logiciel de gestion</small></button>
+<button aria-pressed="true" aria-controls="quai" data-d="quai"><span>Quai Minuit</span><small>L’ouverture du serveur</small></button>
+<button aria-pressed="false" aria-controls="epure" data-d="epure"><span>Épure</span><small>Le site de la villa</small></button>
+<button aria-pressed="false" aria-controls="altitude" data-d="altitude"><span>Altitude</span><small>Les sentiers de la baie</small></button>
+<button aria-pressed="false" aria-controls="tempo" data-d="tempo"><span>Tempo</span><small>Le planning de la ville</small></button>
 </div>
-<div class="show-frame">
+<div class="show-frame" tabindex="-1">
 <article class="demo story" id="quai" aria-label="Quai Minuit, démonstration fictive" data-scene="0">
 <img src="serveurs.webp" loading="lazy" decoding="async" width="1672" height="941" alt="">
 <div class="story-top"><div class="qmark"><svg aria-hidden="true" viewBox="0 0 42 38"><path d="M3 23a18 18 0 0 1 36 0M3 23h36M7 29h28M13 35h16M21 5v18M9 10l12 13 12-13"/></svg>Quai Minuit</div><span class="clock">23 h 45</span></div>
@@ -113,31 +123,123 @@
 </div>
 </article>
 <article class="demo epure" hidden id="epure" aria-label="Démonstration Épure">
-<img src="epure.webp" loading="lazy" decoding="async" width="1536" height="1024" alt="Salon aux tons naturels ouvert sur un patio"><img src="villa.webp" loading="lazy" decoding="async" width="1536" height="1024" alt="Terrasse et bassin de la villa" aria-hidden="true">
-<div class="e-top"><b>ÉPURE</b><span>Architecture &amp; intérieur</span></div>
-<div class="e-copy"><span>PROVENCE · MAISON INDIVIDUELLE</span><h3>Villa Solène</h3></div>
+<div class="salon"><img src="epure.webp?v=3" loading="lazy" decoding="async" width="1672" height="941" alt="Le salon de la villa donne sur la baie de Quai Minuit"></div><img src="villa.webp?v=3" loading="lazy" decoding="async" width="1672" height="941" alt="La terrasse de la villa Solène face aux tours éclairées du port" aria-hidden="true">
+<div class="e-top"><b class="brand-demo"><svg aria-hidden="true"><use href="#maison"/></svg>Épure</b><span>Architecture</span></div>
+<div class="e-copy"><span>Les hauteurs · Quai Minuit</span><h3>Villa Solène</h3></div>
 <div class="switch" role="group" aria-label="Vues de la villa"><button aria-pressed="true">Intérieur</button><button aria-pressed="false">Extérieur</button></div>
 </article>
 <article class="demo altitude" id="altitude" aria-label="Démonstration Altitude" hidden>
-<img src="altitude.webp" width="1536" height="1024" alt="Alpiniste face aux sommets des Alpes" loading="lazy">
-<div class="a-top"><b>Altitude</b><button aria-label="Ajouter le parcours aux favoris" aria-pressed="false" id="favori"><svg><use href="#heart"/></svg></button></div>
-<div class="a-bottom"><div><span class="trail-caption">PARCOURS FICTIF</span><h3>Le grand balcon</h3>
+<img src="altitude.webp?v=3" width="1672" height="941" alt="Un randonneur domine la baie de Quai Minuit depuis la crête" loading="lazy">
+<div class="a-top"><b class="brand-demo"><svg aria-hidden="true"><use href="#monts"/></svg>Altitude</b><button aria-label="Ajouter le parcours aux favoris" aria-pressed="false" id="favori"><svg><use href="#heart"/></svg></button></div>
+<div class="a-bottom"><div><span class="trail-caption">Les sentiers · Quai Minuit</span><h3>Le grand balcon</h3>
 <div class="a-values" aria-live="polite"><b>12,4 km</b><b>4 h 10</b><b>+ 680 m</b></div></div>
 <svg class="trace" viewBox="0 0 200 65" aria-hidden="true"><path d="M2 59 12 49 23 50 31 37 41 45 67 19 80 38 96 10 108 18 115 16 124 31 137 25 145 33 160 30 180 52 190 44 198 55"/></svg>
 <div class="switch" role="group" aria-label="Choisir le parcours"><button aria-pressed="true">Balcon</button><button aria-pressed="false">Lac</button><button aria-pressed="false">Crête</button></div></div>
 </article>
 <article class="demo tempo" id="tempo" hidden aria-label="Démonstration Tempo">
 <div class="t-board">
-<div class="t-head"><b><span>✳</span> tempo</b><button class="reset">Réinitialiser</button></div>
-<h3>Ma journée</h3><div class="t-progress"><div><i></i></div><span aria-live="polite">1 sur 3</span></div>
+<div class="t-head"><b class="brand-demo"><svg aria-hidden="true"><use href="#temps"/></svg>Tempo</b><button class="reset">Réinitialiser</button></div>
+<h3>Demain à Quai Minuit</h3><div class="t-progress"><div><i></i></div><span aria-live="polite">1 sur 3</span></div>
 <div class="tasks">
-<label><input type="checkbox" checked><span>08 h 30</span><strong>Valider le devis</strong><small>Atelier Lune</small></label>
-<label><input type="checkbox"><span>11 h 00</span><strong>Planifier la pose</strong><small>Maison Paul</small></label>
-<label><input type="checkbox"><span>14 h 30</span><strong>Envoyer le bilan</strong><small>Studio Iris</small></label>
+<label data-hour="08"><input type="checkbox" checked><span>08 h 00</span><strong>Préparer le garage</strong><small>Noa</small></label>
+<label data-hour="10"><input type="checkbox"><span>10 h 00</span><strong>Ouvrir la villa</strong><small>Épure</small></label>
+<label data-hour="16"><input type="checkbox"><span>16 h 00</span><strong>Vérifier le sentier</strong><small>Altitude</small></label>
 </div></div>
 </article>
 </div>
-<div class="work-caption"><p id="demo-caption" aria-live="polite">Le site présente la ville et recueille les candidatures des futurs joueurs.</p><button class="watch mini" data-film="studio-ja"><span class="play"><svg><use href="#play"/></svg></span>Voir le film du studio</button></div>
+<div class="work-caption"><p id="demo-caption" aria-live="polite">Le site présente la ville et recueille les candidatures des futurs joueurs.</p><div class="demo-actions"><a class="next-demo" href="#applications"><span>Suivre le dépannage</span><svg><use href="#fleche"/></svg></a><button class="watch mini" data-film="studio-ja"><span class="play"><svg><use href="#play"/></svg></span>Voir le film du studio</button></div></div>
+</div>
+</section>
+<section class="apps" id="applications" aria-labelledby="titre-applis" data-active="relais">
+<div class="wrap block app-layout">
+<div class="app-intro">
+<p class="label">Applications interactives</p>
+<h2 id="titre-applis">Trois applis <em>à essayer.</em></h2>
+<p class="body">Après son premier appel, Noa prend la route. Suivez son trajet, réservez une visite ou changez l’ambiance de la villa. Ces démos fonctionnent ici, sans installation.</p>
+<div class="app-list" role="group" aria-label="Choisir une application">
+<button aria-pressed="true" aria-controls="relais" data-app="relais"><span class="app-icon"><svg><use href="#pin"/></svg></span><span><b>Relais</b><small>Suivi de dépannage</small></span><svg class="direction"><use href="#fleche"/></svg></button>
+<button aria-pressed="false" aria-controls="creneau" data-app="creneau"><span class="app-icon"><svg><use href="#calendar"/></svg></span><span><b>Créneau</b><small>Réservation et planning</small></span><svg class="direction"><use href="#fleche"/></svg></button>
+<button aria-pressed="false" aria-controls="halo" data-app="halo"><span class="app-icon"><svg><use href="#bulb"/></svg></span><span><b>Halo</b><small>Maison connectée</small></span><svg class="direction"><use href="#fleche"/></svg></button>
+</div>
+</div>
+<div class="app-stage" id="ecran-appli">
+<div class="device">
+<div class="device-line" aria-hidden="true"><span>Studio JA</span><i></i><span>Démo</span></div>
+<article class="screen" id="relais" aria-label="Relais, simulation de dépannage">
+<div class="app-title"><h3><svg><use href="#pin"/></svg>Relais</h3><button class="repeat" aria-label="Recommencer le trajet"><svg><use href="#repeat"/></svg></button></div>
+<div class="street">
+<svg class="plan" viewBox="0 0 310 234" role="img" aria-label="Carte fictive du trajet du garage de Noa au Vieux Port">
+<defs>
+<pattern id="quartier" patternUnits="userSpaceOnUse" width="50" height="36" patternTransform="rotate(-24)">
+<rect width="50" height="36" fill="#243855"/>
+<path d="M2 2h30v14H2zm34 0h12v14H36zM2 20h18v14H2zm22 0h24v14H24z" fill="#12233d"/>
+</pattern>
+<linearGradient id="eau" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0b3958"/><stop offset="1" stop-color="#146486"/></linearGradient>
+</defs>
+<rect width="310" height="234" fill="url(#quartier)"/>
+<path d="M103 -14L121 23 153 38 183 24 177 6 157 -4Z M305 146l-22-12-10-19 27-16 23 15Z" fill="#134343"/>
+<path d="M218 244l-18-36-16-3-15-30-10 5 7 15-11 5-11-25 46-22 8 15 34-16 9 19 24-11 26 14 29-8v81Z" stroke="#4089aa" stroke-width="2" fill="url(#eau)"/>
+<g fill="none" stroke="#486486" stroke-width="4">
+<path d="M-10 119L205 23 265 50 325 23M57 247 83 180 158 145 185 80 265 46M30 -8l65 143-24 57M-15 93 71 50 134 76 181 55 213 68 315 24M240 -7l39 85 46 20M-10 212l109-48 38-83L320 1"/>
+</g>
+<path d="M-8 157Q30 135 65 155L112 178M135 240L104 164 129 101 271 40" stroke="#8da9c0" opacity=".38" stroke-width="2.5"/>
+<g class="map-label"><text x="20" y="23">Les hauteurs</text><text x="206" y="24">La corniche</text><text x="98" y="128">Centre</text><text x="203" y="216" class="bay">LA BAIE</text></g>
+<defs><path id="itineraire" d="M45 197 80 181 95 143 84 118 98 88 159 61 197 78 226 65 252 123"/></defs>
+<use href="#itineraire" stroke="#07142d" stroke-width="10"/>
+<use href="#itineraire" stroke="#93c5fc" stroke-width="3.5" stroke-dasharray="2 6"/>
+<use href="#itineraire" class="covered" stroke="#65e5ff" stroke-width="5"/>
+<circle cx="45" cy="197" r="6" fill="#0b182c" stroke="#9ceaff" stroke-width="3"/>
+<circle cx="252" cy="123" r="13" fill="#b68bff40"/><circle cx="252" cy="123" r="6" fill="#bd92ff" stroke="#f8f2ff" stroke-width="2.5"/>
+<g class="map-label"><text x="14" y="171">Garage</text><text x="181" y="112">Vieux Port</text></g>
+<g id="noa" transform="translate(45 197)"><circle r="15" fill="#8de9ff38"/><circle r="8" fill="#53dcff" stroke="white" stroke-width="3"/></g>
+</svg>
+</div>
+<div class="road-info" aria-live="polite">
+<span class="micro">Garage de Noa · Vieux Port</span>
+<h4>Panne signalée</h4>
+<p>Une voiture est immobilisée sur le quai. Noa est au garage.</p>
+</div>
+<button class="do" id="dispatch">Envoyer Noa <svg><use href="#fleche"/></svg></button>
+</article>
+<article class="screen" id="creneau" hidden aria-label="Créneau, réservation fictive">
+<div class="app-title"><h3><svg><use href="#calendar"/></svg>Créneau</h3><span class="micro">Demain</span></div>
+<div id="booking-view">
+<div class="cover"><img src="serveurs.webp" loading="lazy" alt=""><b id="booking-place">Garage de Noa</b></div>
+<label class="micro" for="activity">Prestation</label>
+<select id="activity">
+<option value="garage">Révision au garage</option>
+<option value="visite">Visite de la villa</option>
+<option value="balade">Randonnée guidée</option>
+</select>
+<fieldset id="slots"><legend class="micro">Créneaux disponibles</legend>
+<div><label><input type="radio" name="horaire" value="09 h 00" checked><span>09 h 00</span></label>
+<label><input type="radio" name="horaire" value="11 h 30"><span>11 h 30</span></label>
+<label><input type="radio" name="horaire" value="14 h 30"><span>14 h 30</span></label></div>
+</fieldset>
+<p class="app-disclaimer">Simulation sans réservation réelle.</p>
+<button class="do" id="book">Ajouter au planning <svg><use href="#fleche"/></svg></button>
+</div>
+<div id="booked" hidden>
+<span class="badge-check"><svg><use href="#check"/></svg></span><h4 tabindex="-1">Créneau ajouté</h4>
+<p id="slot-description"></p><p class="app-disclaimer">Ce rendez-vous fictif apparaît dans Tempo.</p>
+<button class="do" id="to-tempo">Ouvrir Tempo <svg><use href="#fleche"/></svg></button>
+<div><button id="modify" class="text-btn">Modifier</button><button id="cancel" class="text-btn">Annuler le créneau</button></div></div>
+</article>
+<article class="screen" id="halo" hidden aria-label="Halo, éclairage de la villa Solène">
+<div class="app-title"><h3><svg><use href="#bulb"/></svg>Halo</h3><button role="switch" aria-label="Éclairage du salon" aria-checked="true" id="light"><i></i></button></div>
+<div class="room"><img src="epure.webp?v=3" loading="lazy" alt="Salon de la villa Solène"><span>Villa Solène <b>Salon</b></span></div>
+<div class="lux"><label for="slider" class="micro">Intensité</label><output for="slider">70 %</output></div>
+<input id="slider" type="range" min="0" max="100" step="1" value="70">
+<span class="micro">Ambiance</span>
+<div class="scenes" role="group" aria-label="Choisir l’ambiance">
+<button aria-pressed="true"><i></i>Lecture</button>
+<button aria-pressed="false"><i></i>Cinéma</button>
+<button aria-pressed="false"><i></i>Soirée</button>
+</div>
+<button id="to-epure" class="do">Voir la villa <svg><use href="#fleche"/></svg></button>
+</article>
+</div></div>
+<div class="app-cta"><button class="btn primary" data-contact data-subject="1" id="similar"><svg><use href="#bubble"/></svg>Parler de mon appli</button></div>
 </div>
 </section>
 <section class="atelier" id="atelier">
@@ -181,12 +283,11 @@
 <p>Comme dans Quai Minuit, les joueurs présentent leur personnage. Je relie le formulaire de candidature aux décisions de vos modérateurs et à la liste des accès autorisés.</p>
 </div>
 <button class="btn primary" data-contact data-subject="7" id="game-contact"><svg><use href="#bubble"/></svg>Décrire mon serveur</button>
-<p class="independent">Studio JA est indépendant. Cette prestation n’est ni approuvée ni sponsorisée par Rockstar Games.</p>
 </div>
 </div></section>
 <section class="about" id="studio">
 <div class="wrap about-grid block">
-<figure><img src="studio.webp" loading="lazy" width="1536" height="1024" alt="Illustration d’un échange en visio autour d’une maquette de site"></figure>
+<figure><img src="studio.webp?v=3" loading="lazy" width="1672" height="941" alt="Un appel vidéo au studio, face aux lumières de la baie"></figure>
 <div><p class="label">Le studio</p>
 <h2>Et pour <em>votre projet&nbsp;?</em></h2>
 <p class="body">Vous échangez directement avec moi. Pour démarrer, un croquis, un fichier Excel, une idée de serveur ou la description d’une panne suffisent.</p>
@@ -226,6 +327,7 @@
 <fieldset><legend>Comment souhaitez-vous échanger ?</legend><div class="methods"><label><input type="radio" name="mode" value="mail" checked><svg><use href="#mail"/></svg>Par e-mail</label><label><input type="radio" name="mode" value="visio"><svg><use href="#camera"/></svg>En visio</label></div></fieldset>
 <div class="date" hidden><label>Créneau souhaité <small>(heure de Paris)</small><input type="datetime-local" name="quand"></label><small>Jonathan vous confirmera la date et le lien de la visio par e-mail.</small></div>
 <label>Votre besoin<select name="sujet"><option>Un site internet</option><option>Une application</option><option>Un logiciel métier</option><option selected>Un projet à préciser</option><option>Montage ou évolution de PC</option><option>Diagnostic et réparation PC</option><option>Entretien et maintenance PC</option><option>Serveur GTA V / FiveM</option></select></label>
+<label class="example-ref" hidden><input type="checkbox" name="exemple" disabled><span></span></label>
 <fieldset class="game-fields" hidden disabled>
 <legend>Votre communauté</legend>
 <label>Mode de jeu<select name="styleJeu"><option>RP ouvert</option><option>RP sur candidature</option><option>Jeu libre</option><option>À définir ensemble</option></select></label>
@@ -247,7 +349,7 @@
 <h3>Publication</h3><p>Studio JA est le portfolio personnel de Jonathan, en France. Contact et demandes concernant ce site&nbsp;: <a href="mailto:jarbutina62@gmail.com">jarbutina62@gmail.com</a>.</p>
 
 <h3>Hébergement</h3><p>GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Confidentialité chez GitHub</a>.</p>
-<h3>Projets et visuels</h3><p>Quai Minuit, Épure, Altitude et Tempo sont des démonstrations conçues pour ce portfolio. Les visuels illustrent des projets fictifs. Les parcours de montagne sont également fictifs.</p>
+<h3>Projets et visuels</h3><p>Quai Minuit, Épure, Altitude, Tempo, Relais, Créneau et Halo sont des démonstrations conçues pour ce portfolio. La ville, les projets et les trajets sont fictifs. Les simulations ne déclenchent ni réservation, ni intervention, ni commande à distance.</p>
 <h3>Confidentialité</h3><p>Les démonstrations et le formulaire fonctionnent dans votre navigateur. Le site ne conserve pas vos saisies sur un serveur et n’ajoute pas de mesure d’audience. GitHub Pages enregistre les adresses IP des visiteurs pour la sécurité du service.</p>
 <p>Le brouillon est transmis à la messagerie choisie lorsque vous ouvrez le lien correspondant. Si vous envoyez votre message, Jonathan utilise les informations reçues pour répondre à votre demande et organiser l’échange. Vous pouvez demander leur rectification ou leur suppression à l’adresse ci-dessus.</p>
 </dialog>
