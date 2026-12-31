@@ -17,7 +17,8 @@ const services={
   web:['Un site qui donne envie de vous contacter','Je structure vos pages autour de ce que vos visiteurs cherchent. Une galerie de réalisations, une prise de rendez-vous ou un catalogue peuvent compléter la présentation de votre activité.','epure',0],
   app:['Un service à portée de main','Vos clients suivent leurs demandes depuis leur téléphone. Sur le terrain, votre équipe peut saisir une intervention, consulter une fiche ou joindre une photo à un dossier.','altitude',1],
   soft:['Moins de ressaisie pour votre équipe','Je rassemble les données éparpillées dans vos fichiers. Vous pouvez suivre les dossiers, organiser les interventions et générer un bilan sans recopier les mêmes informations.','tempo',2],
-  pc:['Montage, dépannage et entretien de PC','Pour gagner en fluidité, il suffit parfois de changer un composant. Je vérifie d’abord votre matériel, vos usages et ce qui peut être conservé.','atelier',4]
+  pc:['Montage, dépannage et entretien de PC','Pour gagner en fluidité, il suffit parfois de changer un composant. Je vérifie d’abord votre matériel, vos usages et ce qui peut être conservé.','atelier',4],
+  jeu:['Votre communauté sur GTA V','De la première candidature au lancement de la ville, je prépare avec vous les métiers, les scripts, les accès et les outils de modération de votre serveur FiveM.','serveurs-gta',7]
 };
 const pane=$('.service-pane');
 $$('[data-service]').forEach(btn=>btn.onclick=()=>{
@@ -27,11 +28,11 @@ $$('[data-service]').forEach(btn=>btn.onclick=()=>{
   if(!opening)return;
   const [title,copy,project,index]=services[btn.dataset.service];
   $('h2',pane).textContent=title;$('p',pane).textContent=copy;
-  const pc=project==='atelier', link=$('a',pane);
-  link.href=pc?'#atelier':'#projets';
-  link.textContent=pc?'Découvrir l’atelier':'Voir un exemple';
-  link.onclick=()=>{if(!pc)showDemo(project)};
-  $('[data-contact]',pane).textContent=pc?'Parler de mon PC':'Décrire mon besoin';
+  const pc=project==='atelier', gaming=project==='serveurs-gta', link=$('a',pane);
+  link.href=pc||gaming?'#'+project:'#projets';
+  link.textContent=pc?'Découvrir l’atelier':gaming?'Choisir le mode de jeu':'Voir un exemple';
+  link.onclick=()=>{if(!pc&&!gaming)showDemo(project)};
+  $('[data-contact]',pane).textContent=pc?'Parler de mon PC':gaming?'Décrire mon serveur':'Décrire mon besoin';
   $('[data-contact]',pane).dataset.subject=pc?$('#pc-contact').dataset.subject:index;
   if(pane.getBoundingClientRect().bottom>innerHeight || btn.getBoundingClientRect().top<0)
     pane.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
@@ -50,6 +51,44 @@ $$('[data-pc]').forEach(b=>b.onclick=()=>{
   $('#pc-contact').dataset.subject=id;
   if ($('[data-service="pc"][aria-expanded="true"]')) $('[data-contact]',pane).dataset.subject=id;
 });
+const scenes=[
+  ['23 h 45','Site de recrutement','La ville recrute.','Noa veut ouvrir un garage. Il faut d’abord convaincre l’équipe de la ville.','Postuler avec Noa','serveurs','Le site présente la ville et recueille les candidatures des futurs joueurs.'],
+  ['23 h 51','Application de gestion','Candidature de Noa','« Je veux dépanner les joueurs et former une équipe de mécaniciens. »','Valider la candidature','serveurs','L’application permet aux modérateurs de relire chaque dossier et de décider qui peut entrer.'],
+  ['23 h 58','PC de diffusion','Derniers réglages.','Le PC de l’animateur est prêt à diffuser l’ouverture de la ville. Noa est sur la liste.','Ouvrir la ville','regie','Le PC de la régie fait tourner le jeu et la diffusion en direct. Le serveur, lui, est hébergé séparément.'],
+  ['00 h 00','Serveur de jeu','Bienvenue, Noa.','Le serveur ouvre ses portes. Une voiture tombe en panne sur le quai. Le garage reçoit son premier appel.','Rejouer l’histoire','minuit','La candidature validée donne accès à la ville. Le script du garage attribue à Noa sa première intervention.']
+];
+let chapter=0;
+function showChapter(n){
+  chapter=n;
+  const [time,step,title,copy,action,img,caption]=scenes[n];
+  const story=$('#quai');
+  story.dataset.scene=n;
+  $('.clock',story).textContent=time;
+  $('.chapter',story).textContent='0'+(n+1)+' / 04 · '+step;
+  $('h3',story).textContent=title;
+  $('p',story).textContent=copy;
+  $('.scene-next',story).textContent=action;
+  $('img',story).src=''+img+'.webp';
+  $$('.steps button',story).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===n)));
+  $('#demo-caption').textContent=caption;
+}
+$('.scene-next').onclick=()=>showChapter((chapter+1)%scenes.length);
+$$('.steps button').forEach((btn,i)=>btn.onclick=()=>showChapter(i));
+const serverModes=[
+ ['Une ville à faire vivre','Vos joueurs créent leur personnage et choisissent un métier. Je configure les garages, les commerces et l’économie de jeu pour que chaque rôle ait sa place.'],
+ ['Une communauté sur sélection','Comme dans Quai Minuit, les joueurs présentent leur personnage. Je relie le formulaire de candidature aux décisions de vos modérateurs et à la liste des accès autorisés.'],
+ ['Un terrain de jeu entre amis','Vous préférez rouler en groupe ou organiser des courses ? Je prépare les points de départ, les événements et les accès privés ou publics.']
+];
+let serverMode=1;
+function chooseMode(i){
+  serverMode=i;
+  $$('.game-choices button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  $('.game-detail h3').textContent=serverModes[i][0];
+  $('.game-detail p').textContent=serverModes[i][1];
+  $('[name="styleJeu"]').selectedIndex=i;
+}
+$$('[data-server]').forEach((b,i)=>b.onclick=()=>chooseMode(i));
+chooseMode(serverMode);
 const descriptions={
   epure:'Passez du salon à la terrasse pour visiter les deux espaces de la villa.',
   altitude:'Comparez les trois parcours et touchez le cœur pour garder votre favori pendant la visite.',
@@ -58,8 +97,12 @@ const descriptions={
 function showDemo(project){
   $$('.work-tabs button').forEach(btn=>btn.setAttribute('aria-pressed',String(project===btn.dataset.d)));
   $$('.demo').forEach(demo=>demo.hidden=demo.id!==project);
-  $('#demo-caption').textContent=descriptions[project];
-  $('.mini').dataset.film=project;
+  const first=project==='quai';
+  $('#demo-caption').textContent=first?scenes[chapter][6]:descriptions[project];
+  $('.mini').dataset.film=first?'studio-ja':project;
+  $('.mini').lastChild.textContent=first?'Voir le film du studio':'Voir la démo vidéo';
+  $('.section-top h2').innerHTML=first?'De l’idée <em>au premier joueur.</em>':'À vous <em>de tester.</em>';
+  $('.section-top>p').textContent=first?'Une équipe se prépare à ouvrir sa ville virtuelle. Suivez Noa à Quai Minuit, un projet fictif en quatre scènes, ou testez mes autres démonstrations.':'Un site d’architecture, une application de randonnée et un logiciel de gestion. Testez les exemples ou retrouvez l’histoire de Quai Minuit.';
 }
 $$('[data-d]').forEach(btn=>btn.onclick=()=>showDemo(btn.dataset.d));
 function switches(target,onChoose){
@@ -100,7 +143,8 @@ $('.reset').onclick=()=>{$$('.tasks input').forEach((b,i)=>b.checked=i===0);dayP
 dayProgress();
 const film=$('#film'), video=$('video',film), brief=$('#brief'), legal=$('#legal');
 const movies={
-  'studio-ja':['Le film du studio','En 36 secondes, découvrez les trois démonstrations du studio et l’atelier de montage et de réparation PC.'],
+  'studio-ja':['Le film du studio','De la candidature de Noa au premier appel du garage, suivez en 43 secondes la création de Quai Minuit, une ville fictive.'],
+  serveurs:['Serveurs de jeu','Trois approches pour votre communauté sur FiveM. RP ouvert, accès sur candidature ou jeu libre.',7],
   atelier:['Atelier PC','Configuration sur mesure, diagnostic et entretien des ordinateurs.',4],
   epure:['Épure · Site internet','Une visite de la villa, du salon à la terrasse. Essayez le changement de vue dans la démo.',0],
   altitude:['Altitude · Application','D’un parcours à l’autre, la distance, le dénivelé et la durée se mettent à jour.',1],
@@ -146,16 +190,22 @@ const questions=[
   ['Quelques mots sur votre idée','Par exemple, j’aimerais gérer les réservations de mon atelier…','J’aimerais vous parler de mon projet.'],
   ['Vos usages et votre budget','Je fais du montage vidéo et je souhaite conserver mes deux écrans…','J’aimerais monter ou faire évoluer mon PC.'],
   ['La panne rencontrée','Mon PC s’allume mais l’écran reste noir depuis hier…','Mon PC a besoin d’un diagnostic.'],
-  ['L’entretien souhaité','Mon portable fait du bruit et chauffe dès le démarrage…','Je souhaite prévoir un entretien pour mon PC.']
+  ['L’entretien souhaité','Mon portable fait du bruit et chauffe dès le démarrage…','Je souhaite prévoir un entretien pour mon PC.'],
+  ['Les fonctionnalités souhaitées','Par exemple, une ville avec garage, dépanneurs, commerces et liste blanche…','J’aimerais créer un serveur GTA V avec FiveM.']
 ];
 function changeSubject(){
   const index=fields.sujet.selectedIndex;
   $('#question').textContent=questions[index][0];
   fields.message.placeholder=questions[index][1];
-  $('#pc-note').hidden=index<4;
+  const isGame=index===7;
+  $('#pc-note').hidden=index<4||isGame;
+  $('#game-note').hidden=!isGame;
+  $('.game-fields').hidden=!isGame;
+  $('.game-fields').disabled=!isGame;
 }
 const drafts=new Map();
 fields.sujet.onchange=changeSubject;
+fields.styleJeu.onchange=()=>{const i=fields.styleJeu.selectedIndex;if(i<3)chooseMode(i)};
 function method(){
   const call=fields.mode.value==='visio';
   $('.date',brief).hidden=!call;
@@ -175,6 +225,7 @@ $$('[data-contact]').forEach(b=>b.onclick=()=>{
   fields.mode.value=b.dataset.contact==='visio'?'visio':'mail';
   drafts.set(fields.sujet.selectedIndex, fields.message.value);
   fields.sujet.selectedIndex=Number(b.dataset.subject??3);
+  if(fields.sujet.selectedIndex===7 && fields.styleJeu.selectedIndex!==3)fields.styleJeu.selectedIndex=serverMode;
   fields.message.value=drafts.get(fields.sujet.selectedIndex)??'';
   fields.message.setCustomValidity('');
   changeSubject();method();preview(false);openDialog(brief);
@@ -198,7 +249,8 @@ form.addEventListener('submit',e=>{
   }
   const subject='Studio JA · '+(visio?'Demande de visio · ':'')+data.get('sujet');
   const purpose=questions[fields.sujet.selectedIndex][2];
-  const body=['Bonjour Jonathan,',purpose+' '+data.get('message').trim(),meeting||'Je souhaite échanger par e-mail.','Merci,\n'+data.get('prenom').trim()].join('\n\n');
+  const options=data.has('styleJeu')?['Mode de jeu souhaité — '+data.get('styleJeu')+'\nJoueurs en simultané — '+(data.get('joueurs')||'À définir ensemble')]:[];
+  const body=['Bonjour Jonathan,',purpose+' '+data.get('message').trim(),...options,meeting||'Je souhaite échanger par e-mail.','Merci,\n'+data.get('prenom').trim()].join('\n\n');
   $('.ready pre').textContent=body;
   $('#mail-link').href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   $('#gmail').href='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:1,to:email,su:subject,body});

@@ -523,4 +523,116 @@ textarea::placeholder,input::placeholder{color:#8f9eb6}
 @media(max-width:425px){.hero{padding-top:1.55rem}.copy .actions{gap:.8rem}.top .logo{font-size:1.22rem}}
 @media(max-width:345px){.pc-choices button{font-size:.77rem}#pc-contact{padding-inline:1rem;font-size:.9rem}.hero .actions{gap:.55rem}.hero .btn{font-size:.845rem;padding-inline:.74rem}.hero .watch{font-size:.85rem}}
 @media(forced-colors:active){em,h1 em{color:CanvasText}}
+/* La ville, le PC de diffusion et le serveur */
+.gaming{background:radial-gradient(ellipse at 4% 19%,#24235b72,transparent 58%),linear-gradient(112deg,#0d1327,#070c19 85%);border-bottom:1px solid var(--line)}
+.gaming figure{order:0}
+.gaming figure img{object-position:58% center}
+.gaming .pc-text{order:1}
+.gaming .pc-text h2{font-size:clamp(2rem,3.54vw,4.2rem)}
+.gaming .pc-layout figure{min-height:0}
+.independent{color:#a7b5cf;line-height:1.55;font-size:.925rem;margin-top:1.5rem;max-width:37rem}
+.gaming .game-detail{min-height:0;margin-bottom:1.65rem}
+.game-fields,.game-fields label{display:grid;min-width:0;gap:.45rem}
+.game-fields{gap:.8rem;border-left:2px solid #4774bf;padding-left:1rem}
+.game-fields legend{font-size:1.02rem;padding-left:0;color:#9ddbff}
+.game-fields label{display:block}
+.game-fields input,.game-fields select{display:block;margin-top:.4rem}
+.trio button:nth-child(5) .tile{color:#bf93ff}
+.story{background:#070e20}
+.story>img{object-position:58% center}
+.demo.story:after{background:linear-gradient(90deg,#020617de,#04091db0 42%,#05081c0a 85%),linear-gradient(0deg,#00091dbd,transparent 38%,transparent 73%,#02072188)}
+.story[data-scene="1"]:after{background:linear-gradient(108deg,#081634fc,#0a1937da 60%,#1123495c)}
+.story[data-scene="1"]>img{filter:blur(4px)}
+.story[data-scene="3"]>img{object-position:70% 50%}
+.story-top,.story-ui,.steps{position:absolute;z-index:2;left:6.25%;right:6.25%}
+.story-top,.qmark{display:flex;align-items:center}
+.story-top{top:7%;justify-content:space-between}
+.qmark{font:670 clamp(1.13rem,3.1cqw,2rem)/1 Space,DM,sans-serif;letter-spacing:-.05em;gap:.45em}
+.qmark svg{color:#8fddff;width:1.52em;height:1.4em;stroke-width:2.5}
+.clock{font-weight:620;font-size:clamp(.92rem,2cqw,1.12rem);font-variant-numeric:tabular-nums;padding:.29em .73em;background:#070a1d9e;border-radius:.54rem;border:1px solid #c9dbff36}
+.story-ui{top:51%;transform:translateY(-46%);right:4%}
+.chapter{font-size:clamp(.75rem,1.65cqw,1rem);letter-spacing:.085em;text-transform:uppercase;font-weight:650;color:#9fe0ff}
+.story-ui h3{font:640 clamp(2rem,5.95cqw,4rem)/1.04 Space,DM,sans-serif;letter-spacing:-.055em;margin:.2em 0}
+.story-ui p{font-size:clamp(1rem,2.19cqw,1.265rem);width:min(59%,24em);line-height:1.42;text-wrap:pretty;color:#e5edfc;text-shadow:0 2px 6px #000b}
+.scene-next{display:inline-flex;align-items:center;justify-content:center;margin-top:clamp(.9rem,3cqw,1.85rem);min-height:2.75rem;padding:.8em 1.33em;background:#e8f7ff;color:#08122a;border-radius:.83rem;font-size:clamp(.93rem,1.9cqw,1.09rem);font-weight:710;line-height:1.25}
+.scene-next:hover{background:#90e0ff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;bottom:2.25%}
+.steps button{height:clamp(2.35rem,6.6cqw,3.25rem)}
+.steps button:before{content:"";display:block;width:100%;height:.25rem;border-radius:.4rem;background:#d3dfff52}
+.steps button[aria-pressed=true]:before{background:linear-gradient(90deg,#69e0ff,#a08aff);box-shadow:0 0 11px #8d90ff80}
+.steps button:hover:before{background:white}
+#projets .section-top h2{font-size:clamp(2.34rem,4.1vw,4.65rem)}
+#projets .section-top h2 em{display:block}
+#projets .section-top{align-items:center}
+@media(min-width:1041px){
+ .trio{grid-template-columns:1.04fr .91fr 1fr 1.1fr .95fr}
+ .trio>button{gap:clamp(.55rem,.9vw,1.2rem)}
+ .trio>button:not(:first-child){padding-left:clamp(.72rem,1.1vw,1.38rem)}
+ .trio>button:not(:last-child){padding-right:clamp(.62rem,1.13vw,1.38rem)}
+ .trio b{font-size:clamp(.99rem,1.19vw,1.39rem);white-space:nowrap}
+ .trio small{font-size:clamp(.81rem,.93vw,1rem);line-height:1.25}
+ .trio .tile{width:clamp(2.55rem,3.35vw,4rem)}
+ .top nav{gap:clamp(1.21rem,2.42vw,3rem)}
+}
+@media(min-width:1041px) and (max-width:1360px){
+ .trio .plus{display:none}
+ .trio>button:hover .tile{color:white}
+}
+@media(min-width:761px){
+ .work-tabs button{min-height:clamp(5rem,7.58vw,9rem)}
+ .work-tabs button span{font-size:clamp(1.55rem,2.26vw,2.67rem)}
+ .work-tabs small{line-height:1.38}
+ .work-caption{min-height:4rem}
+}
+@media(min-width:761px) and (max-width:1040px){
+ .trio>button:last-child{grid-column:1/-1;border-top:1px solid #20304a;padding-top:1.4rem}
+ .trio>button:last-child span:nth-child(2){display:flex;align-items:baseline;gap:1.1rem}
+ .trio>button:last-child{padding-right:0}
+ .top nav{gap:1.35vw}
+ .top nav a[href="#faq"]{display:none}
+ .gaming .pc-layout{grid-template-columns:.86fr 1.14fr}
+ .gaming .pc-layout .watch{font-size:.865rem;gap:.5rem;left:.7rem;bottom:.9rem;padding:.48rem .7rem .48rem .44rem}
+ .work-tabs button{padding:.69rem 1.5rem .69rem 0}
+ .story-ui p{width:76%;font-size:.97rem}
+ .show-frame{min-height:22rem}
+ .game-choices button{padding-inline:.65rem}
+ .pc-text h2{font-size:3.85vw}
+ .story-ui h3{font-size:clamp(1.7rem,6.4cqw,2.4rem)}
+}
+@media(min-width:761px) and (max-width:850px){
+ .top nav a[href="#studio"]{display:none}
+ .top nav{font-size:.88rem;gap:1rem}
+ .sky{right:-3%;width:90%}
+ .pc-choices button{font-size:.855rem}
+}
+@media(max-width:760px){
+ .work-tabs{grid-template-columns:1fr 1fr;gap:0 .82rem}
+ .work-tabs button{min-height:3rem;padding:.67rem 0}
+ .work-tabs button span{font-size:clamp(1.05rem,3.9vw,1.3rem)}
+ .story-ui p{width:min(90%,21rem);font-size:.99rem}
+ .story-ui h3{font-size:clamp(1.76rem,7cqw,2.5rem);margin:.28em 0}
+ .story-ui{top:50%;transform:translateY(-44%)}
+ .story-top{top:5%}
+ .steps{bottom:1.2%}
+ .chapter{letter-spacing:.055em;font-size:.735rem}
+ .demo.story:after{background:linear-gradient(90deg,#02071ab3,transparent 90%),linear-gradient(0deg,#040b20c2 5%,#03091794 46%,#04091c1c 82%,#04091c7d)}
+ .show-frame{height:clamp(24.4rem,69vw,29rem)}
+ .work-caption p{min-height:4.7rem}
+ #projets .section-top h2{font-size:clamp(2.05rem,8vw,3.5rem)}
+ .gaming .pc-text h2{font-size:clamp(1.8rem,7.96vw,3.5rem)}
+ .game-choices{grid-template-columns:.88fr 1.4fr .86fr;gap:.38rem}
+ .game-choices button{font-size:clamp(.77rem,3.35vw,1rem);white-space:nowrap}
+ .gaming .pc-layout .watch{font-size:.89rem;left:.85rem;bottom:.95rem;padding-right:.88rem}
+ .pc-layout .pc-text h2{line-height:1.12}
+ .gaming .pc-layout figure{aspect-ratio:1.45}
+}
+@media(max-width:365px){
+ .game-choices{gap:.25rem}
+ .game-choices button{font-size:.74rem;letter-spacing:-.035em}
+ .game-fields{padding-left:.6rem}
+ .story-ui p{font-size:.93rem;width:99%}
+ .story-ui h3{font-size:1.65rem}
+ .chapter{font-size:.68rem}
+ .scene-next{font-size:.88rem}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
