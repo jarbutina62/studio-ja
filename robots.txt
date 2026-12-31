@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://jarbutina62.github.io/studio-ja/sitemap.xml
+
